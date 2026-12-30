@@ -11,7 +11,6 @@ Datos públicos de la app Reeldibs (qué peli o serie ver en grupo, España). La
 | `cines.json` | Cines por provincia (52) | OpenStreetMap (`scripts/cines_osm.py`) fusionado con los cines ya existentes | Lunes |
 | `quiz_auto.json` | Quizzes por película y banco cinéfilo | Wikidata (`scripts/wikidata_quiz.py`) | Diario |
 | `quiz.json`, `sesiones.json`, `votos.json` | Datos propios de la app | Reeldibs | A mano |
-| `cines_a_revisar.json` | Cines marcados por los jugadores | Supabase de Reeldibs | Diario |
 
 Los workflows están en `.github/workflows/` y también se pueden lanzar a mano (Actions > Run workflow).
 Los items del catálogo con id `cN` son curados y nunca se borran; los demás llevan el id de la API.
@@ -19,10 +18,10 @@ Los items del catálogo con id `cN` son curados y nunca se borran; los demás ll
 ## Licencias
 
 - **Wikidata**: CC0, sin restricciones.
-- **OpenStreetMap**: ODbL. Hay que mostrar la atribución «© OpenStreetMap contributors» donde se usen los cines
-  (el campo `fuente` de `cines.json` ya la lleva).
-- **Streaming Availability API**: sujeta a sus condiciones de uso y a las de RapidAPI; revisa que tu plan permita
-  republicar los datos antes de un uso comercial.
+- **OpenStreetMap**: `cines.json` es una base de datos derivada de OpenStreetMap (© colaboradores de OpenStreetMap) y se publica con
+  la misma licencia, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). La app muestra la atribución donde salen los cines.
+- **Streaming Availability API**: permite el uso comercial en una app, con atribución, pero prohíbe publicar los datos como base de datos.
+  Lo que venga de ella no debe guardarse en este repositorio público.
 
 ## Poner el secreto SA_KEY
 

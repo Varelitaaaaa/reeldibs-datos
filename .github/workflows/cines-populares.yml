@@ -1,7 +1,5 @@
-name: Cines a revisar y plataformas marcadas
+name: Plataformas que marcan los jugadores
 
-# Cada mañana pregunta a Supabase (variables del repo SUPABASE_URL y SUPABASE_ANON_KEY: la clave anon es pública) qué cines han marcado los jugadores
-# y deja la lista en www/data/cines_a_revisar.json para la tarea que actualiza los horarios.
 on:
   schedule:
     - cron: '17 7 * * *'
@@ -15,18 +13,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Leer cines populares
-        run: |
-          URL="${{ vars.SUPABASE_URL }}"
-          KEY="${{ vars.SUPABASE_ANON_KEY }}"
-          if [ -z "$URL" ] || [ -z "$KEY" ]; then echo "Supabase sin configurar todavía"; exit 0; fi
-          curl -sf "$URL/rest/v1/cines_populares?select=cine,provincia,jugadores&limit=40" \
-            -H "apikey: $KEY" -H "Authorization: Bearer $KEY" > /tmp/cines.json
-          python3 - <<'PY'
-          import json,datetime
-          d=json.load(open('/tmp/cines.json'))
-          json.dump({"actualizado":datetime.date.today().isoformat(),"cines":d},open('www/data/cines_a_revisar.json','w'),ensure_ascii=False,indent=1)
-          PY
       - name: Plataformas que marcan los jugadores
         run: |
           URL="${{ vars.SUPABASE_URL }}"
@@ -45,5 +31,5 @@ jobs:
         run: |
           git config user.name "reeldibs-bot"
           git config user.email "reeldibs-bot@users.noreply.github.com"
-          git add www/data/cines_a_revisar.json www/data/votos.json || true
-          git diff --cached --quiet || (git commit -m "Cines a revisar $(date +%F)" && git push)
+          git add www/data/votos.json
+          git diff --cached --quiet || (git commit -m "Votos de plataformas $(date +%F)" && git push)
