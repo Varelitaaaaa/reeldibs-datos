@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reelpick · generador de quizzes a partir de Wikidata (datos CC0, uso comercial permitido).
+"""Reeldibs · generador de quizzes a partir de Wikidata (datos CC0, uso comercial permitido).
 
 Genera www/data/quiz_auto.json con:
   peliculas: {clave: [[nivel, pregunta, opciones|{n,u}, curiosidad], ...]}  (clave = título en minúsculas del catálogo)
@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = os.path.join(ROOT, "www/data/catalogo.json")
 OUT = os.path.join(ROOT, "www/data/quiz_auto.json")
 CACHE = os.path.join(ROOT, "scripts/cache/wikidata_ids.json")
-UA = "ReelpickQuiz/1.0 (https://github.com/Varelitaaaaa/Reelpick-app; generador de quizzes)"
+UA = "ReeldibsQuiz/1.0 (https://github.com/Varelitaaaaa/Reeldibs-app; generador de quizzes)"
 API = "https://www.wikidata.org/w/api.php"
 SPARQL = "https://query.wikidata.org/sparql"
 LIGHT = "--light" in sys.argv  # pruebas rápidas
