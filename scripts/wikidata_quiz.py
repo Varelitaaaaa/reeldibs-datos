@@ -11,7 +11,8 @@ Solo se usan hechos que están en Wikidata; si falta un dato, no se inventa la p
 import json, os, re, sys, time, random, hashlib, datetime, urllib.request, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CAT = os.path.join(ROOT, "www/data/catalogo.json")
+# Solo se leen títulos y años para buscarlos en Wikidata: los datos de plataformas no se guardan en este repositorio
+CAT = "https://txsbufjfubrijhisrxvp.supabase.co/functions/v1/catalogo"
 OUT = os.path.join(ROOT, "www/data/quiz_auto.json")
 CACHE = os.path.join(ROOT, "scripts/cache/wikidata_ids.json")
 UA = "ReeldibsQuiz/1.0 (https://github.com/Varelitaaaaa/Reeldibs-app; generador de quizzes)"
@@ -523,11 +524,10 @@ from humanizar import humanizar
 
 
 def main():
-    items = json.load(open(CAT))["items"]
-    # shortcut: con el catálogo grande de la API solo se hacen quizzes de los curados (id "cN") y los 600 de la API
-    # con más pop (el orden del catálogo ya es por popularidad); subir el tope si el tiempo del workflow lo permite.
-    es_cur = lambda x: re.fullmatch(r"c\d+", x.get("id", "c0"))
-    items = [x for x in items if es_cur(x)] + sorted((x for x in items if not es_cur(x)), key=lambda x: -x["pop"])[:600]
+    with urllib.request.urlopen(urllib.request.Request(CAT, headers={"apikey": "quizzes"}), timeout=60) as r:
+        items = json.load(r)["items"]
+    # shortcut: quizzes solo de los 900 más conocidos (vienen ordenados); subir el tope si el workflow va sobrado de tiempo
+    items = items[:900]
     ids = match_catalog(items)
     have = {k: v for k, v in ids.items() if v}
     F = facts(sorted(set(have.values())))
