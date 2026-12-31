@@ -36,14 +36,10 @@ jobs:
           import json
           d=json.load(open('www/data/quiz_auto.json'))
           bad=0
-          for k,qs in d['peliculas'].items():
-              for q in qs:
-                  o=q[2]
-                  if isinstance(o,list) and (len(o)!=4 or len(set(o))!=4): bad+=1
-          for q in d['cinefilo']:
+          for q in [q for l in (*d['peliculas'].values(), *d['cine'].values(), d['cinefilo']) for q in l]:
               o=q[2]
-              if isinstance(o,list) and (len(o)!=4 or len(set(o))!=4): bad+=1
-          print("pelis",len(d['peliculas']),"cinefilo",len(d['cinefilo']),"mal formadas",bad)
+              if len(o)!=4 or len(set(o))!=4 or not 1<=q[0]<=10: bad+=1
+          print("pelis",len(d['peliculas']),"cine",len(d['cine']),"cinefilo",len(d['cinefilo']),"mal formadas",bad)
           assert bad==0
           PY
       - name: Guardar
